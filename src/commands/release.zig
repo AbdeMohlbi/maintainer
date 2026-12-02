@@ -65,6 +65,7 @@ pub fn releaseCommand(init: std.process.Init, args: []const [:0]const u8) !void 
         }
         return;
     }
+    std.log.warn("none of the known options for the release command were selected\n", .{});
 }
 
 fn changelogFileExists(
