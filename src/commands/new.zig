@@ -41,6 +41,7 @@ pub fn newCommand(init: std.process.Init, args: []const [:0]const u8) !void {
         std.log.info("new command version {s}\n", .{new.@"1".version});
         return;
     }
+    std.log.warn("none of the known options for the new command were selected\n", .{});
 }
 
 pub fn createRandomFile(init: std.process.Init) !void {

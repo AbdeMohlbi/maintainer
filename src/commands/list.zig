@@ -27,4 +27,5 @@ pub fn listCommand(_: std.process.Init, args: []const [:0]const u8) !void {
         std.log.info("list command version {s}\n", .{list.@"1".version});
         return;
     }
+    std.log.warn("none of the known options for the list command were selected\n", .{});
 }
