@@ -17,7 +17,9 @@ pub fn newCommand(init: std.process.Init, args: []const [:0]const u8) !void {
 
     if (mem.eql(u8, args[2], "-r")) {
         if (args.len == 5) {
-            if ((isEmpty(args[3]) or isEmpty(args[4]) or (!isValidLink(args[4])))) {
+            if (isEmpty(args[3]) or isEmpty(args[4]) or !isValidLink(args[4])
+                // we should refuse when -r args are reversed ie : PRLink description
+            or isValidLink(args[3])) {
                 //TODO(abdemohlbi): unify with the same warn under
                 std.log.warn("wrong usage -r option of the new command should be used as follows:\n" ++ "./Maintainer new -r \"changelog entry\" \"PR link\"\n", .{});
             } else {
