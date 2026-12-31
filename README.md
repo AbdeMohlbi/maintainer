@@ -45,3 +45,8 @@ release
 - -t TAG: tags the head of `CHANGELOG.md` with TAG
 - --help: displays help of the release command
 - --version: displays the version of the release command
+
+count
+- EXTENSION: counts the number of files with the provided EXTENSION in the current tree
+- --help: displays help of the release command
+- --version: displays the version of the release command

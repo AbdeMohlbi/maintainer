@@ -6,11 +6,13 @@ const listCommand = @import("commands/list.zig");
 const list = listCommand.list;
 const releaseCommand = @import("commands/release.zig");
 const release = releaseCommand.release;
+const countCommand = @import("commands/count.zig");
+const count = countCommand.count;
 
 const CommandFn = *const fn (std.process.Init, []const [:0]const u8) anyerror!void;
 pub const Command = struct { version: *const [5:0]u8, help: []const u8, run: CommandFn };
 
-pub const commands = std.StaticStringMap(Command).initComptime(.{ new, list, release });
+pub const commands = std.StaticStringMap(Command).initComptime(.{ new, list, release, count });
 
 comptime {
     for (commands.values()) |command| {
@@ -25,7 +27,7 @@ comptime {
 }
 
 test "commands" {
-    try expectEqual(3, commands.values().len);
+    try expectEqual(4, commands.values().len);
 }
 
 test "newCommand" {
@@ -36,6 +38,11 @@ test "newCommand" {
 test "listCommand" {
     const command = commands.get("list") orelse return error.CommandNotFound;
     try expectEqual(Command{ .version = "0.0.1", .help = "list all the avilable commands", .run = listCommand.listCommand }, command);
+}
+
+test "countCommand" {
+    const command = commands.get("count") orelse return error.CommandNotFound;
+    try expectEqual(Command{ .version = "0.0.1", .help = "counts the number of files with the provided extension in the current tree", .run = countCommand.countCommand }, command);
 }
 
 test {
