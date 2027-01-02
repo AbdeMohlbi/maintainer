@@ -23,6 +23,9 @@ comptime {
         if (command.help.len == 0) {
             @compileError("Command help cannot be empty");
         }
+        if (command.help.len == command.version.len) {
+            @compileError("Command help and version should not be equal");
+        }
     }
 }
 
